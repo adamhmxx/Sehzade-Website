@@ -234,7 +234,7 @@
       meltEl.style.scale = ps; meltEl.style.rotate = pr; meltEl.style.transition = pt;
     } else r = tl && tl.getBoundingClientRect();
     if (!r || !r.width) { bar.style.left = "50%"; bar.style.top = (innerHeight - 56) + "px"; bar.style.transform = "translate(-50%,-50%)"; return; }
-    if (phone()) {   /* phone: Back takes the place of the SEHZADE logo (same spot, same type), the logo steps aside while the project is open */
+    if (phone()) {   /* phone: Back takes the place of the ADAM HIMAWAN. logo (same spot, same type), the logo steps aside while the project is open */
       var nv = document.querySelector("nav"), nb = nv ? nv.getBoundingClientRect() : null, lg = logoEl(), lr = lg ? lg.getBoundingClientRect() : null;
       if (lg) lg.classList.add("wk-logo");
       var fs = lg ? parseFloat(getComputedStyle(lg).fontSize) || 16 : 16;
@@ -250,7 +250,7 @@
     if (ov) ov.style.setProperty("--bar", Math.max(80, innerHeight - r.top + 14) + "px");
   }
   function logoEl() {
-    var best = null; [].forEach.call(document.querySelectorAll("nav a, nav p"), function (e) { if (!best && /^sehzade\.?$/i.test(e.textContent.trim())) best = e.closest("a") || e; });
+    var best = null; [].forEach.call(document.querySelectorAll("nav a, nav p"), function (e) { if (!best && /^(sehzade|adam himawan)\.?$/i.test(e.textContent.trim())) best = e.closest("a") || e; });
     return best;
   }
   function render(i, keepScroll, hold) {

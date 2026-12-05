@@ -1,4 +1,4 @@
-/* Loading sequence: red screen with a big liquid "SEHZADE" bottom left, a progress line through the middle. When everything is ready the
+/* Loading sequence: red screen with a big liquid "ADAM HIMAWAN" bottom left, a progress line through the middle. When everything is ready the
    text melts and the red is soaked up by the black underneath, like ink sinking into paper (three layers of red at different depths, one
    WebGL shader; the word, the percentage, "Loading" and the line are drawn in the same shader, so they ripple and dissolve with the same
    flowing noise). As the last of the red drains, the Twister builds itself on the empty black: its pictures appear one after another from
@@ -38,7 +38,7 @@
     big.style.fontSize = fs.toFixed(2) + "px";
   }
   line.style.height = CFG.iline + "px";
-  "SEHZADE".split("").forEach(function (c) { var sp = document.createElement("span"); sp.textContent = c; big.appendChild(sp); });
+  "ADAM HIMAWAN".split("").forEach(function (c) { var sp = document.createElement("span"); sp.textContent = c === " " ? "\u00a0" : c; big.appendChild(sp); });
   function onResize() { fit(); bigDirty = uiDirty = true; if (window.__introSize) window.__introSize(); }
   fit(); addEventListener("resize", onResize);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);

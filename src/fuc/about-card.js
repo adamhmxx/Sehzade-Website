@@ -133,7 +133,7 @@
     k = k || FK || 1;
     try {
       var w = frame.contentWindow; if (!w || !w.__abxSet || !nameTxt) return;
-      w.__abxSet({ k: k, top: GRIP, avail: meas ? 1 : H - GRIP - nameEl.offsetHeight, fs: parseFloat(nameTxt.style.fontSize) || 100, copy: siteText("copyright", "\u00a9 Sehzade 2026"), name: cardName() });
+      w.__abxSet({ k: k, top: GRIP, avail: meas ? 1 : H - GRIP - nameEl.offsetHeight, fs: parseFloat(nameTxt.style.fontSize) || 100, copy: siteText("copyright", "\u00a9 Adam Himawan 2026"), name: cardName() });
     } catch (e) {}
   }
   function fitName() {

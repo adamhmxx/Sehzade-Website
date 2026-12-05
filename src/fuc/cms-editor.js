@@ -658,7 +658,7 @@
       return el("button", { type: "button", class: "cp-tab", "data-tab": t[0], onclick: function () { tab = t[0]; render(); window.scrollTo(0, 0); } }, t[1]);
     }));
     body = el("div", { class: "cp-grid cp-body" });
-    var back = el("a", { class: "cp-back", href: "./" }, "← Sehzade");
+    var back = el("a", { class: "cp-back", href: "./" }, "← Adam Himawan");
     back.addEventListener("click", function (e) { if (document.referrer && history.length > 1) { e.preventDefault(); history.back(); } });
     var root = el("div", { id: "cp" }, [
       el("header", {}, el("div", { class: "cp-grid" }, [back, tabsEl, el("div", { class: "cp-side" }, [statusEl, pubEl, el("a", { href: "./" }, "View site"), logoutEl])])),
@@ -668,7 +668,7 @@
     addEventListener("dragover", function (e) { if (!gated()) { var t = (e.dataTransfer || {}).types; if (t && [].indexOf.call(t, "Files") >= 0) e.preventDefault(); } });
     addEventListener("drop", function (e) { if (!(e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length)) return; e.preventDefault(); if (gated()) return; addFiles(e.dataTransfer.files); });
     boot();
-    document.title = "CMS — Sehzade";
+    document.title = "CMS — Adam Himawan";
   }
   if (document.body) build(); else addEventListener("DOMContentLoaded", build);
 })();
