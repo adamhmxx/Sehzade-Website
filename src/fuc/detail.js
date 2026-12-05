@@ -80,7 +80,7 @@
       '#wk .wk-name{flex:none;margin:0;font:400 var(--nm,140px)/.92 "Anton","Inter Display",Impact,sans-serif;text-transform:uppercase;letter-spacing:0;padding-bottom:.04em;overflow-wrap:anywhere}' +
       '#wk .wk-name span{display:block;white-space:normal}' +
       '#wk .wk-long.wk-more,#wk .wk-body.wk-more{-webkit-mask-image:linear-gradient(#000 calc(100% - 64px),transparent);mask-image:linear-gradient(#000 calc(100% - 64px),transparent)}' +
-      '@media (min-width:1440px){#wk{--nm:160px}}@media (min-width:810px) and (max-width:1439.98px){#wk{--nm:120px}}@media (max-width:809.98px){#wk{--nm:48px}}' +
+      '@media (min-width:1440px){#wk{--nm:120px}}@media (min-width:810px) and (max-width:1439.98px){#wk{--nm:80px}}@media (max-width:809.98px){#wk{--nm:40px}}' +
       '#wk .wk-r{position:relative;overflow:hidden;background:#0b0b0b;touch-action:none;cursor:grab}' +
       '#wk .wk-r.drag{cursor:grabbing}' +
       '#wk .wk-rs{position:absolute;inset:-90px;pointer-events:none}#wk .wk-ro{position:absolute;left:90px;top:90px;width:0;height:0}' +
@@ -193,7 +193,7 @@
   }
 
   /* ---------- the name, as big as the column allows ---------- */
-  /* the name: one fixed size per breakpoint (160px desktop, 120px laptop/tablet, 64px phone); a long name simply wraps onto more lines */
+  /* the name: one fixed size per breakpoint (120px desktop, 80px laptop/tablet, 40px phone); a long name simply wraps onto more lines */
   /* the name keeps its size per breakpoint and long names wrap at spaces; a single word wider than the column (RECRUITPILOT, WEGONORTH) was split
      mid-word, so in that case only, the size is brought down just enough for the longest word to fit whole */
   function fitName(h1, name) {
