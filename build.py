@@ -29,6 +29,21 @@ def scripts():
                         "-o", out], check=True)
         print("built fuc/%s  %d -> %d bytes" % (n, os.path.getsize(os.path.join(src, n)), os.path.getsize(out)), file=sys.stderr)
 
+# what the pages load: these sources are joined (in this order, which is the order they ran in as separate files) into one file each,
+# so a visit makes 2 requests instead of 7. core.js is shared by index.html and about.html (the About card's page), so the card's page
+# finds it already cached. Each part keeps its own try/catch, so an error in one never stops the ones after it.
+BUNDLES = {"main.js": ["hover-info", "mode-ui", "detail", "intro"], "core.js": ["linkfx", "cms", "liquid"]}
+
+def bundle():
+    for out, parts in BUNDLES.items():
+        body = ["/* built bundle: src/fuc/%s.js (edit those files, then run: python3 build.py js) */" % ", ".join(parts)]
+        for n in parts:
+            code = open(os.path.join(ROOT, "fuc", n + ".js"), encoding="utf8").read()
+            code = re.sub(r"^/\*.*?\*/\n?", "", code, flags=re.S).strip()
+            body.append("try{%s}catch(e){console.error(e)}" % code)
+        open(os.path.join(ROOT, "fuc", out), "w", encoding="utf8").write("\n".join(body) + "\n")
+        print("bundled fuc/%s  %d bytes" % (out, os.path.getsize(os.path.join(ROOT, "fuc", out))), file=sys.stderr)
+
 PAGES = lambda: ["index.html", "about.html"] + sorted(f for f in os.listdir(ROOT) if f.startswith("studio-") and f.endswith(".html"))
 SITES = os.path.join(ROOT, "fuc", "sites", "5APA5K3vmMIpJ2kZ6DqeNG")
 # hand-edited chunks, in dependency order: a chunk is stamped before the chunks and pages that import it
@@ -53,7 +68,7 @@ def stamp():
     for n in sorted(os.listdir(fuc)):
         if not n.endswith(".js"):
             continue
-        extra = [os.path.join(fuc, "liquid-panel.js")] if n == "liquid.js" else []
+        extra = [os.path.join(fuc, "liquid-panel.js")] if n in ("liquid.js", "core.js") else []
         v = h8(os.path.join(fuc, n), *extra)
         rewrite(pages, r"(fuc/%s\?v=)[0-9a-z]+" % re.escape(n), r"\g<1>" + v)
     for base in EDITED:
@@ -71,6 +86,7 @@ def main():
     if sys.argv[1:] == ["stamp"]:
         return stamp()
     scripts()
+    bundle()
     stamp()
     if sys.argv[1:] == ["js"]:
         return

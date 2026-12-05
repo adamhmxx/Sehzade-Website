@@ -424,11 +424,11 @@
     addEventListener("hashchange", function h() { if (/liquid/.test(location.hash)) { removeEventListener("hashchange", h); removeEventListener("keydown", onKey); panel(); } });
   }
   /* the control panel lives in fuc/liquid-panel.js and is loaded only when it is opened */
-  var SRC = (document.currentScript && document.currentScript.src) || "fuc/liquid.js";
+  var SRC = (document.currentScript && document.currentScript.src) || "fuc/core.js";
   function panel() {
     var go = function () { window.__lqPanel({ own: own, save: save, kick: kick, DEF: DEF, KEY: KEY, ENABLED: ENABLED }); };
     if (window.__lqPanel) return go();
-    var sc = document.createElement("script"); sc.src = SRC.replace(/liquid\.js/, "liquid-panel.js"); sc.onload = go; document.head.appendChild(sc);
+    var sc = document.createElement("script"); sc.src = SRC.replace(/[^\/?]+\.js/, "liquid-panel.js");   /* (liquid.js is served inside the core.js bundle; the ?v= stamp covers the panel too) */ sc.onload = go; document.head.appendChild(sc);
   }
 
   if (document.body) start(); else addEventListener("DOMContentLoaded", start);
